@@ -20,9 +20,10 @@ import {
     CardTitle,
 } from "@/components/ui/card"
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router"
-import { authClient } from "@/lib/auth-client.client"
+
 import { useState } from "react"
 import { getCurrentUser } from "@/lib/auth-helpers"
+import { useAuthClient } from "@/lib/auth-client.client"
 
 const signupSchema = z.object({
     name: z.string().min(2, "Name must be at least 2 characters"),
@@ -53,6 +54,7 @@ function SignupComponent() {
     const [isLoading, setIsLoading] = useState(false);
     const [signupError, setSignupError] = useState<string | null>(null);
     const navigation = useNavigate();
+    const authClient = useAuthClient();
 
     const form = useForm<SignupFormData>({
         resolver: zodResolver(signupSchema),
